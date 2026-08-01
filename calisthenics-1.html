@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calisthenics | برنامج التدريب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #d4af37;
+    --gold-light: #f0d878;
+    --gold-dark: #b8941f;
+    --black: #0a0a0a;
+    --black-soft: #111111;
+    --black-card: #1a1a1a;
+    --ivory: #f5f5f0;
+    --ivory-muted: #c0c0b8;
+    --border-gold: rgba(212,175,55,0.3);
+    --glow: 0 0 30px rgba(212,175,55,0.15);
+    --glow-strong: 0 0 60px rgba(212,175,55,0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--black);
+    color: var(--ivory);
+    overflow-x: hidden;
+  }
+  .luxury-site { direction: rtl; }
+  img { max-width: 100%; }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(212,175,55,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(212,175,55,0.05) 0%, transparent 40%),
+      linear-gradient(180deg, var(--black) 0%, var(--black-soft) 100%);
+  }
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 8s infinite ease-in-out;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+    50% { transform: translateY(-40px) translateX(20px); opacity: 0.8; }
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px 20px;
+    max-width: 1200px;
+    width: 100%;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--border-gold);
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+    background: rgba(212,175,55,0.05);
+    animation: fadeInDown 1s ease;
+  }
+  .hero-title {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--ivory) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeInUp 1s ease 0.2s both;
+  }
+  .hero-subtitle {
+    font-size: clamp(16px, 2.5vw, 24px);
+    color: var(--ivory-muted);
+    font-weight: 300;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+    animation: fadeInUp 1s ease 0.4s both;
+  }
+  .hero-image-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 40px;
+    animation: fadeInUp 1s ease 0.6s both;
+  }
+  .hero-image-frame {
+    position: relative;
+    width: 280px;
+    height: 420px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid var(--border-gold);
+    box-shadow: var(--glow-strong), 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .hero-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-image-glow {
+    position: absolute;
+    inset: -4px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--gold), transparent, var(--gold));
+    opacity: 0.3;
+    z-index: -1;
+    animation: rotateGlow 6s linear infinite;
+  }
+  @keyframes rotateGlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  .hero-image-corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--gold);
+  }
+  .hero-image-corner.tl { top: -10px; right: -10px; border-left: none; border-bottom: none; }
+  .hero-image-corner.tr { top: -10px; left: -10px; border-right: none; border-bottom: none; }
+  .hero-image-corner.bl { bottom: -10px; right: -10px; border-left: none; border-top: none; }
+  .hero-image-corner.br { bottom: -10px; left: -10px; border-right: none; border-top: none; }
+  .scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    animation: bounce 2s infinite;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  .lux-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(10,10,10,0.7);
+    border-bottom: 1px solid var(--border-gold);
+    transition: transform 0.3s ease;
+  }
+  .lux-nav.hidden { transform: translateY(-100%); }
+  .nav-logo {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-link {
+    background: none;
+    border: none;
+    color: var(--ivory-muted);
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    padding: 4px 0;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover { color: var(--gold); }
+  .nav-link:hover::after { width: 100%; }
+
+  .section {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .section-label {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    color: var(--ivory);
+    margin-bottom: 16px;
+  }
+  .section-line {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto;
+  }
+
+  .days-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .day-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .day-tab {
+    background: var(--black-card);
+    border: 1px solid var(--border-gold);
+    color: var(--ivory-muted);
+    padding: 14px 28px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .day-tab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .day-tab span { position: relative; z-index: 1; }
+  .day-tab:hover {
+    border-color: var(--gold);
+    color: var(--ivory);
+    transform: translateY(-2px);
+    box-shadow: var(--glow);
+  }
+  .day-tab.active {
+    border-color: var(--gold);
+    color: var(--black);
+    box-shadow: var(--glow-strong);
+  }
+  .day-tab.active::before { opacity: 1; }
+
+  .workout-panel {
+    display: none;
+    animation: panelReveal 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .workout-panel.active { display: block; }
+  @keyframes panelReveal {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .day-card {
+    background: linear-gradient(145deg, var(--black-card), var(--black-soft));
+    border: 1px solid var(--border-gold);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: var(--glow);
+    position: relative;
+    overflow: hidden;
+  }
+  .day-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .day-header-lux {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-gold);
+  }
+  .day-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+    box-shadow: 0 8px 30px rgba(212,175,55,0.3);
+  }
+  .day-info h3 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--ivory);
+    margin-bottom: 6px;
+  }
+  .day-info p {
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .warmup-lux {
+    background: linear-gradient(135deg, rgba(212,175,55,0.1), rgba(212,175,55,0.02));
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .warmup-icon { font-size: 32px; flex-shrink: 0; }
+  .warmup-text h4 {
+    color: var(--gold);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .warmup-text p {
+    color: var(--ivory-muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .exercise-list-lux {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .exercise-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid transparent;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+  }
+  .exercise-row:hover {
+    background: rgba(212,175,55,0.05);
+    border-color: var(--border-gold);
+    transform: translateX(-6px);
+    box-shadow: var(--glow);
+  }
+  .exercise-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(212,175,55,0.3);
+  }
+  .exercise-content { flex: 1; min-width: 200px; }
+  .exercise-name-lux {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ivory);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .exercise-desc {
+    color: var(--ivory-muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .exercise-sets-lux {
+    background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.05));
+    border: 1px solid var(--border-gold);
+    color: var(--gold-light);
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 15px;
+    white-space: nowrap;
+    letter-spacing: 1px;
+  }
+  .burnout-tag {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .stat-card {
+    background: linear-gradient(145deg, var(--black-card), var(--black-soft));
+    border: 1px solid var(--border-gold);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .stat-card:hover::before { opacity: 1; }
+  .stat-card:hover { transform: translateY(-8px); box-shadow: var(--glow-strong); }
+  .stat-icon { font-size: 36px; margin-bottom: 12px; }
+  .stat-value {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    color: var(--ivory-muted);
+    font-size: 14px;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  .lux-footer {
+    text-align: center;
+    padding: 60px 40px;
+    border-top: 1px solid var(--border-gold);
+    background: linear-gradient(180deg, transparent, rgba(212,175,55,0.03));
+  }
+  .footer-quote {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ivory);
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .footer-sub {
+    color: var(--ivory-muted);
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .footer-gold-line {
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 24px auto;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+
+  @media (max-width: 768px) {
+    .lux-nav { padding: 12px 20px; }
+    .nav-links { gap: 16px; }
+    .nav-link { font-size: 12px; }
+    .section { padding: 60px 20px; }
+    .day-card { padding: 24px; }
+    .day-header-lux { flex-direction: column; text-align: center; }
+    .exercise-row { flex-direction: column; text-align: center; gap: 12px; }
+    .exercise-sets-lux { align-self: center; }
+    .hero-image-frame { width: 220px; height: 340px; }
+  }
+</style>
+</head>
+<body>
+<div class="luxury-site">
+
+<nav class="lux-nav" id="navbar">
+  <div class="nav-logo">⚡ CALISTHENICS</div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="scrollToSection('hero')">الرئيسية</button>
+    <button class="nav-link" onclick="scrollToSection('program')">البرنامج</button>
+    <button class="nav-link" onclick="scrollToSection('stats')">الإحصائيات</button>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">برنامج كالستنكس احترافي</div>
+    <h1 class="hero-title">قوة الجسد<br/>بلا حدود</h1>
+    <p class="hero-subtitle">برنامج تدريبي متكامل لبناء القوة والتضخيم باستخدام وزن الجسم فقط</p>
+    <div class="hero-image-container">
+      <div class="hero-image-glow"></div>
+      <div class="hero-image-frame">
+        <div class="hero-image-corner tl"></div>
+        <div class="hero-image-corner tr"></div>
+        <div class="hero-image-corner bl"></div>
+        <div class="hero-image-corner br"></div>
+        <img src="data:image/jpeg;base64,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" alt="رياضي كالستنكس">
+      </div>
+    </div>
+  </div>
+  <button class="scroll-indicator" onclick="scrollToSection('program')" aria-label="انتقل للبرنامج">
+    <span>ابدأ الآن</span>
+    <span>↓</span>
+  </button>
+</section>
+
+<section class="section" id="program">
+  <div class="section-header fade-in">
+    <div class="section-label">البرنامج الأسبوعي</div>
+    <h2 class="section-title">خطة التدريب</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="days-container">
+    <div class="day-tabs" role="tablist">
+      <button class="day-tab active" data-day="1"><span>اليوم 1</span></button>
+      <button class="day-tab" data-day="2"><span>اليوم 2</span></button>
+      <button class="day-tab" data-day="3"><span>اليوم 3</span></button>
+      <button class="day-tab" data-day="4"><span>اليوم 4</span></button>
+      <button class="day-tab" data-day="5"><span>اليوم 5</span></button>
+    </div>
+
+    <!-- Day 1: Push -->
+    <div class="workout-panel active" id="day-1">
+      <div class="day-card">
+        <div class="day-header-lux">
+          <div class="day-icon">💪</div>
+          <div class="day-info">
+            <h3>يوم الدفع</h3>
+            <p>صدر · أكتاف · تراي سيبس</p>
+          </div>
+        </div>
+        <div class="warmup-lux">
+          <div class="warmup-icon">🔥</div>
+          <div class="warmup-text">
+            <h4>الإحماء</h4>
+            <p>5 دقائق قفز حبل + تدوير مفاصل الكتف والمعصم + 10 ضغط بطيء</p>
+          </div>
+        </div>
+        <div class="exercise-list-lux">
+          <div class="exercise-row">
+            <div class="exercise-num">1</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">ضغط بار (Dips)</div>
+              <div class="exercise-desc">انزل حتى يصبح الكتف بمستوى المرفق، حافظ على الجذع مائلاً قليلاً للأمام</div>
+            </div>
+            <div class="exercise-sets-lux">4 × 10-12</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">2</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">ضغط عادي</div>
+              <div class="exercise-desc">يدين بعرض الكتف، اجعل الجسم خطاً مستقيماً من الرأس للكعبين</div>
+            </div>
+            <div class="exercise-sets-lux">4 × 15</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">3</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">Pike Push-up</div>
+              <div class="exercise-desc">لاستهداف الأكتاف، ارفع الحوض عالياً وحافظ على زاوية حادة بالجسم</div>
+            </div>
+            <div class="exercise-sets-lux">3 × 10</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">4</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">
+                ضغط ضيق (Diamond Push-up)
+                <span class="burnout-tag">حرق</span>
+              </div>
+              <div class="exercise-desc">اليدين متقاربتين أسفل الصدر مباشرة لتركيز أعلى على التراي سيبس</div>
+            </div>
+            <div class="exercise-sets-lux">3 × حتى الفشل</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 2: Pull -->
+    <div class="workout-panel" id="day-2">
+      <div class="day-card">
+        <div class="day-header-lux">
+          <div class="day-icon">🏋️</div>
+          <div class="day-info">
+            <h3>يوم السحب</h3>
+            <p>ظهر · باي سيبس · ساعد</p>
+          </div>
+        </div>
+        <div class="warmup-lux">
+          <div class="warmup-icon">🔥</div>
+          <div class="warmup-text">
+            <h4>الإحماء</h4>
+            <p>تعليق بسيط على العقلة 3×20 ثانية + تدوير كتف + شد عضلي خفيف</p>
+          </div>
+        </div>
+        <div class="exercise-list-lux">
+          <div class="exercise-row">
+            <div class="exercise-num">1</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">عقلة قبضة عادية</div>
+              <div class="exercise-desc">اسحب حتى يتجاوز الذقن العارضة، تحكم في النزول ببطء</div>
+            </div>
+            <div class="exercise-sets-lux">4 × 6-10</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">2</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">عقلة قبضة معكوسة (Chin-up)</div>
+              <div class="exercise-desc">تركيز أكبر على الباي سيبس، حافظ على المرفقين قريبين من الجسم</div>
+            </div>
+            <div class="exercise-sets-lux">3 × 8</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">3</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">Australian Pull-up</div>
+              <div class="exercise-desc">تحت بار منخفض أو طاولة، اسحب الصدر نحو البار مع جذع مستقيم</div>
+            </div>
+            <div class="exercise-sets-lux">3 × 12</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">4</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">
+                تعليق نشط (Active Hang)
+                <span class="burnout-tag">حرق</span>
+              </div>
+              <div class="exercise-desc">تعليق بقوة قبضة كاملة لتقوية الساعد وقوة القبضة</div>
+            </div>
+            <div class="exercise-sets-lux">3 × 30 ثانية</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 3: Legs -->
+    <div class="workout-panel" id="day-3">
+      <div class="day-card">
+        <div class="day-header-lux">
+          <div class="day-icon">🦵</div>
+          <div class="day-info">
+            <h3>يوم الأرجل</h3>
+            <p>أفخاذ · مؤخرة · سمانة</p>
+          </div>
+        </div>
+        <div class="warmup-lux">
+          <div class="warmup-icon">🔥</div>
+          <div class="warmup-text">
+            <h4>الإحماء</h4>
+            <p>5 دقائق نط مكانك + 15 سكوات بوزن الجسم + تحريك الورك</p>
+          </div>
+        </div>
+        <div class="exercise-list-lux">
+          <div class="exercise-row">
+            <div class="exercise-num">1</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">سكوات عادي</div>
+              <div class="exercise-desc">القدمان بعرض الكتف، انزل حتى يصبح الفخذ موازياً للأرض على الأقل</div>
+            </div>
+            <div class="exercise-sets-lux">4 × 20</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">2</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">اندفاع أمامي (Lunges)</div>
+              <div class="exercise-desc">خطوة واسعة للأمام مع نزول الركبة الخلفية قريباً من الأرض</div>
+            </div>
+            <div class="exercise-sets-lux">3 × 12 لكل رجل</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">3</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">سكوات بلغاري</div>
+              <div class="exercise-desc">القدم الخلفية مرفوعة على مقعد، تحكم كامل في النزول والصعود</div>
+            </div>
+            <div class="exercise-sets-lux">3 × 10 لكل رجل</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">4</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">
+                سكوات جامبينج
+                <span class="burnout-tag">حرق</span>
+              </div>
+              <div class="exercise-desc">اقفز عالياً في نهاية كل تكرار، اهبط بنعومة على الركبتين</div>
+            </div>
+            <div class="exercise-sets-lux">3 × حتى الفشل</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 4: Core -->
+    <div class="workout-panel" id="day-4">
+      <div class="day-card">
+        <div class="day-header-lux">
+          <div class="day-icon">🎯</div>
+          <div class="day-info">
+            <h3>يوم الجذع</h3>
+            <p>بطن · مائلة · أسفل ظهر</p>
+          </div>
+        </div>
+        <div class="warmup-lux">
+          <div class="warmup-icon">🔥</div>
+          <div class="warmup-text">
+            <h4>الإحماء</h4>
+            <p>Cat-Cow 10 مرات + دوران الجذع الخفيف + بلانك 20 ثانية</p>
+          </div>
+        </div>
+        <div class="exercise-list-lux">
+          <div class="exercise-row">
+            <div class="exercise-num">1</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">بلانك</div>
+              <div class="exercise-desc">حافظ على خط مستقيم من الكتف للكعب دون هبوط الحوض</div>
+            </div>
+            <div class="exercise-sets-lux">4 × 45 ثانية</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">2</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">رفع أرجل معلق</div>
+              <div class="exercise-desc">تعلق على العقلة وارفع الرجلين لمستوى الحوض دون تأرجح</div>
+            </div>
+            <div class="exercise-sets-lux">3 × 12</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">3</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">بلانك جانبي</div>
+              <div class="exercise-desc">استهداف العضلات المائلة، حافظ على الورك مرفوعاً وثابتاً</div>
+            </div>
+            <div class="exercise-sets-lux">3 × 30 ثانية لكل جانب</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">4</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">
+                Mountain Climbers
+                <span class="burnout-tag">حرق</span>
+              </div>
+              <div class="exercise-desc">حافظ على وضع البلانك أثناء تبديل الركبتين بسرعة نحو الصدر</div>
+            </div>
+            <div class="exercise-sets-lux">3 × 40 ثانية</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 5: Full Body -->
+    <div class="workout-panel" id="day-5">
+      <div class="day-card">
+        <div class="day-header-lux">
+          <div class="day-icon">⚡</div>
+          <div class="day-info">
+            <h3>يوم الجسم الكامل</h3>
+            <p>قوة انفجارية · تحمل · تناسق</p>
+          </div>
+        </div>
+        <div class="warmup-lux">
+          <div class="warmup-icon">🔥</div>
+          <div class="warmup-text">
+            <h4>الإحماء</h4>
+            <p>8 دقائق تحريك مفاصل شامل + جري مكاني خفيف + إطالات ديناميكية</p>
+          </div>
+        </div>
+        <div class="exercise-list-lux">
+          <div class="exercise-row">
+            <div class="exercise-num">1</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">Burpees</div>
+              <div class="exercise-desc">حركة كاملة تجمع بين السكوات والضغط والقفز، حافظ على إيقاع ثابت</div>
+            </div>
+            <div class="exercise-sets-lux">4 × 12</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">2</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">Pull-up + Push-up سوبرسيت</div>
+              <div class="exercise-desc">نفذ الحركتين متتاليتين بدون راحة بينهما لتفعيل الجسم كاملاً</div>
+            </div>
+            <div class="exercise-sets-lux">3 × 8+8</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">3</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">Bear Crawl</div>
+              <div class="exercise-desc">زحف على اليدين والقدمين مع بقاء الركبتين قريبتين من الأرض</div>
+            </div>
+            <div class="exercise-sets-lux">3 × 20 متر</div>
+          </div>
+          <div class="exercise-row">
+            <div class="exercise-num">4</div>
+            <div class="exercise-content">
+              <div class="exercise-name-lux">
+                Jumping Jacks
+                <span class="burnout-tag">حرق</span>
+              </div>
+              <div class="exercise-desc">إنهاء قوي لرفع معدل ضربات القلب وحرق آخر الطاقة المتبقية</div>
+            </div>
+            <div class="exercise-sets-lux">3 × 60 ثانية</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stats">
+  <div class="section-header fade-in">
+    <div class="section-label">لمحة سريعة</div>
+    <h2 class="section-title">إحصائيات البرنامج</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card fade-in">
+      <div class="stat-icon">📅</div>
+      <div class="stat-value">5</div>
+      <div class="stat-label">أيام تدريب أسبوعياً</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-icon">🏋️</div>
+      <div class="stat-value">20</div>
+      <div class="stat-label">تمريناً متنوعاً</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-icon">⏱️</div>
+      <div class="stat-value">45-60</div>
+      <div class="stat-label">دقيقة لكل حصة</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-value">0</div>
+      <div class="stat-label">معدات مطلوبة</div>
+    </div>
+  </div>
+</section>
+
+<footer class="lux-footer">
+  <p class="footer-quote">"الجسد لا يعرف حدوداً، العقل هو من يضعها"</p>
+  <div class="footer-gold-line"></div>
+  <p class="footer-sub">CALISTHENICS PROGRAM © 2026</p>
+</footer>
+
+</div>
+
+<script>
+  // ===== Smooth scroll to section =====
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ===== Day tabs switching =====
+  const tabs = document.querySelectorAll('.day-tab');
+  const panels = document.querySelectorAll('.workout-panel');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const day = tab.getAttribute('data-day');
+
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      panels.forEach(p => p.classList.remove('active'));
+      const targetPanel = document.getElementById('day-' + day);
+      if (targetPanel) targetPanel.classList.add('active');
+    });
+  });
+
+  // ===== Ambient floating particles in hero =====
+  (function createParticles() {
+    const container = document.getElementById('particles');
+    if (!container) return;
+    const count = 24;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 100 + '%';
+      p.style.animationDelay = (Math.random() * 8) + 's';
+      p.style.animationDuration = (6 + Math.random() * 6) + 's';
+      container.appendChild(p);
+    }
+  })();
+
+  // ===== Navbar hide on scroll down, show on scroll up =====
+  (function navbarScroll() {
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const current = window.scrollY;
+      if (current > lastScroll && current > 120) {
+        navbar.classList.add('hidden');
+      } else {
+        navbar.classList.remove('hidden');
+      }
+      lastScroll = current;
+    }, { passive: true });
+  })();
+
+  // ===== Scroll-triggered fade-in reveal =====
+  (function scrollReveal() {
+    const items = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach(item => observer.observe(item));
+  })();
+</script>
+</body>
+</html>
